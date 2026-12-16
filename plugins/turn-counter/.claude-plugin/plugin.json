@@ -1,0 +1,8 @@
+{
+  "name": "turn-counter",
+  "description": "会話の往復を数えるフック。",
+  "version": "0.1.0",
+  "author": {
+    "name": "family"
+  }
+}

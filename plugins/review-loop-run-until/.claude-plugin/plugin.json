@@ -1,0 +1,11 @@
+{
+  "name": "review-loop-run-until",
+  "description": "review-loop を決めた条件に達するまで回し続ける追加機能。",
+  "version": "0.1.0",
+  "author": {
+    "name": "family"
+  },
+  "dependencies": [
+    "review-loop"
+  ]
+}

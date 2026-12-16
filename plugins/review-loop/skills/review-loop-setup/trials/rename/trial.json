@@ -1,0 +1,6 @@
+{
+  "id": "rename",
+  "mode": "edit",
+  "title": "名前を変えて、呼び出し側も直す",
+  "timeoutSec": 300
+}

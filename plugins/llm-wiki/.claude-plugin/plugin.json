@@ -1,0 +1,8 @@
+{
+  "name": "llm-wiki",
+  "description": "知識を wiki に積み上げ、取り込み・引き方・点検を行うスキル。",
+  "version": "0.1.0",
+  "author": {
+    "name": "family"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "review",
+  "mode": "read",
+  "title": "コードを読んでバグを 1 つ答える",
+  "timeoutSec": 300
+}

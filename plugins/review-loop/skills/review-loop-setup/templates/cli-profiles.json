@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "profiles": {
+    "codex": {
+      "command": "codex",
+      "note": "未検証の既定。試しの課題で確かめる。読むだけは read-only、書き換えは workspace-write の sandbox。",
+      "runsCommands": true,
+      "modes": {
+        "read": { "args": ["exec", "--sandbox", "read-only", "--skip-git-repo-check"] },
+        "edit": { "args": ["exec", "--sandbox", "workspace-write", "--skip-git-repo-check"] }
+      },
+      "model": ["-m", "{model}"],
+      "prompt": { "via": "stdin", "args": ["-"] },
+      "patterns": { "quota": ["usage limit", "rate limit", "quota", "\\b429\\b"], "auth": ["not logged in", "codex login", "unauthorized", "\\b401\\b"] }
+    },
+    "gemini": {
+      "command": "gemini",
+      "note": "未検証の既定。試しの課題で確かめる。",
+      "runsCommands": false,
+      "modes": {
+        "read": { "args": ["--approval-mode", "default"] },
+        "edit": { "args": ["--approval-mode", "auto_edit"] }
+      },
+      "model": ["--model", "{model}"],
+      "prompt": { "via": "stdin", "args": ["--prompt", "標準入力の依頼に従ってください。"] },
+      "patterns": { "quota": ["RESOURCE_EXHAUSTED", "quota", "\\b429\\b"], "auth": ["auth", "login", "GEMINI_API_KEY", "\\b401\\b"] }
+    },
+    "agy": {
+      "command": "agy",
+      "note": "手元の実測で確かめた旗。read は plan モードで、コマンドと Web と MCP を止める。",
+      "runsCommands": false,
+      "modes": {
+        "read": { "args": ["--mode", "plan", "--add-dir", "{cwd}", "--settings", "{\"permissions\":{\"deny\":[\"command(*)\",\"read_url(*)\",\"execute_url(*)\",\"mcp(*)\",\"write_file(*)\"]}}"] },
+        "edit": { "args": ["--mode", "accept-edits", "--disable-slash-commands", "--add-dir", "{cwd}", "--settings", "{\"permissions\":{\"deny\":[\"command(*)\",\"read_url(*)\",\"execute_url(*)\",\"mcp(*)\"]}}"], "platform": { "darwin": ["--sandbox"] } }
+      },
+      "model": ["--model", "{model}"],
+      "prompt": { "via": "arg", "args": ["-p", "{prompt}"] },
+      "patterns": { "quota": ["RESOURCE_EXHAUSTED", "quota", "\\b429\\b"], "auth": ["authentication required", "not authenticated", "login required", "please (log|sign) ?in"] }
+    },
+    "claude": {
+      "command": "claude",
+      "note": "未検証の既定。試しの課題で確かめる。",
+      "runsCommands": false,
+      "modes": {
+        "read": { "args": ["-p", "--permission-mode", "plan", "--allowedTools", "Read,Grep,Glob"] },
+        "edit": { "args": ["-p", "--permission-mode", "acceptEdits", "--disallowedTools", "Bash,WebFetch,WebSearch"] }
+      },
+      "model": ["--model", "{model}"],
+      "prompt": { "via": "stdin", "args": [] },
+      "patterns": { "quota": ["usage limit", "rate limit", "\\b429\\b"], "auth": ["not logged in", "/login", "invalid api key", "\\b401\\b"] }
+    }
+  }
+}

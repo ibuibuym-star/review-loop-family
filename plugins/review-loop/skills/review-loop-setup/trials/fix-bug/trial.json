@@ -1,0 +1,6 @@
+{
+  "id": "fix-bug",
+  "mode": "edit",
+  "title": "二分探索の末尾のバグを直す",
+  "timeoutSec": 300
+}

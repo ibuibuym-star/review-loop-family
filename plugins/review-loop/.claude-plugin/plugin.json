@@ -1,0 +1,8 @@
+{
+  "name": "review-loop",
+  "description": "実装役にコードを書かせ、別のレビュアーに読ませて直す開発ループの核。",
+  "version": "0.1.0",
+  "author": {
+    "name": "family"
+  }
+}

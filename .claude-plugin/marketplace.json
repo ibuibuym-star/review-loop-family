@@ -1,0 +1,31 @@
+{
+  "name": "review-loop-family",
+  "owner": {
+    "name": "family"
+  },
+  "metadata": {
+    "description": "身内向けの review-loop 一式"
+  },
+  "plugins": [
+    {
+      "name": "review-loop",
+      "source": "./plugins/review-loop",
+      "description": "実装役にコードを書かせ、別のレビュアーに読ませて直す開発ループの核。"
+    },
+    {
+      "name": "review-loop-run-until",
+      "source": "./plugins/review-loop-run-until",
+      "description": "review-loop を決めた条件に達するまで回し続ける追加機能。"
+    },
+    {
+      "name": "turn-counter",
+      "source": "./plugins/turn-counter",
+      "description": "会話の往復を数えるフック。"
+    },
+    {
+      "name": "llm-wiki",
+      "source": "./plugins/llm-wiki",
+      "description": "知識を wiki に積み上げ、取り込み・引き方・点検を行うスキル。"
+    }
+  ]
+}

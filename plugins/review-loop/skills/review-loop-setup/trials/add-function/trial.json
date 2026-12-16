@@ -1,0 +1,6 @@
+{
+  "id": "add-function",
+  "mode": "edit",
+  "title": "関数を 1 つ実装する（文字列を slug にする）",
+  "timeoutSec": 300
+}
